@@ -17,14 +17,14 @@ function activarBotonNavidad() {
 
     boton4.onclick = function() {
         Swal.fire({
-            title: "Navidad 2026🎄",
-            html: "🌟🎁✨", 
+            title: "¡Tarán!",
+            html: "🎄Mi Amor hoy tengo para ti un regalo súper 🌟mágico🎁 <br> Promete abrirlo con una sonrisa en tu linda carita Uyyyy✨", 
             position: "center",
             background: "black",
             color: "white",
             confirmButtonText: 'Continuar',
             confirmButtonColor: 'purple',
-            imageUrl: 'img/MV3.png',
+            imageUrl: 'img/2026.png',
             imageWidth: '250px',
             imageAlt: 'mv',
             allowOutsideClick: false,
@@ -34,7 +34,7 @@ function activarBotonNavidad() {
         })
         .then((result) => {
             if (result.isConfirmed) {
-                window.location.href = 'https://mr-y-mrs-debail.github.io/Merry_Christmas2025/';
+                window.location.href = 'https://mr-y-mrs-debail.github.io/Un_Cuento_DeMV/';
             }
         });
     };
