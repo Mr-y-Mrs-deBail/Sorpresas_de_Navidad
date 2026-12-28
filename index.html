@@ -23,7 +23,7 @@
 
 <body>
   
-   <div class="snow snow1"></div>
+  <div class="snow snow1"></div>
   <div class="snow snow2"></div>
   <div class="snow snow3"></div>
   <div class="snow snow4"></div>
@@ -47,32 +47,6 @@
   <div class="snow snow22"></div>
   <div class="snow snow23"></div>
   <div class="snow snow24"></div>
-  <div class="snow snow25"></div>
-  <div class="snow snow26"></div>
-  <div class="snow snow27"></div>
-  <div class="snow snow28"></div>
-  <div class="snow snow29"></div>
-  <div class="snow snow30"></div>
-  <div class="snow snow31"></div>
-  <div class="snow snow32"></div>
-  <div class="snow snow33"></div>
-  <div class="snow snow34"></div>
-  <div class="snow snow35"></div>
-  <div class="snow snow36"></div>
-  <div class="snow snow37"></div>
-  <div class="snow snow38"></div>
-  <div class="snow snow39"></div>
-  <div class="snow snow40"></div>
-  <div class="snow snow41"></div>
-  <div class="snow snow42"></div>
-  <div class="snow snow43"></div>
-  <div class="snow snow44"></div>
-  <div class="snow snow45"></div>
-  <div class="snow snow46"></div>
-  <div class="snow snow47"></div>
-  <div class="snow snow48"></div>
-  <div class="snow snow49"></div>
-  <div class="snow snow50"></div>
 
   <div class="container text-center align-items-center justify-content-center">
     <section class="contenedor01">
@@ -88,8 +62,8 @@
         <div id="control-panel" class="control-panel">
           <div class="album-art">
             <div class="click-text"> 
-              <span>Click here</span> 
-              <span class="arrow">↓</span> 
+              <!-- <span>Click here</span> 
+              <span class="arrow">↓</span>  -->
             </div>
             
             <img id="img1" class="img1" src="img/fondo.png" alt="fondo">
@@ -120,11 +94,12 @@
       </strong>
     </h1>
     
-    <br><br><br>
+    <br>
     
-    <div class="row container_luces">
+<div class="row container_luces">
       <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 mb-4">
         <div class="box1 card h-100">
+          <span class="cuerda-esfera" aria-hidden="true"></span>
           <div class="card-body">
             <h1 class="card-title" id="days">0</h1><br>
             <p class="card-text text-nowrap" style="font-weight: bold; font-size: larger;">DÍAS♡</p>
@@ -134,6 +109,7 @@
       
       <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 mb-4">
         <div class="box2 card h-100">
+          <span class="cuerda-esfera" aria-hidden="true"></span>
           <div class="card-body">
             <h1 class="card-title" id="hours">0</h1><br>
             <p class="card-text text-nowrap" style="font-weight: bold; font-size: larger;">HORAS</p>
@@ -143,6 +119,7 @@
       
       <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 mb-4">
         <div class="box3 card h-100">
+          <span class="cuerda-esfera" aria-hidden="true"></span>
           <div class="card-body">
             <h1 class="card-title" id="minutes">0</h1><br>
             <p class="card-text text-nowrap" style="font-weight: bold; font-size: larger;">MINUTOS</p>
@@ -152,6 +129,7 @@
       
       <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 mb-4">
         <div class="box4 card h-100">
+          <span class="cuerda-esfera" aria-hidden="true"></span>
           <div class="card-body">
             <h1 class="card-title" id="seconds">0</h1><br>
             <p class="card-text text-nowrap" style="font-weight: bold; font-size: larger;">SEGUNDOS</p>
@@ -159,8 +137,7 @@
         </div>
       </div>
     </div>
-  </div>
-  
+      
   <br>
   
   <marquee scrollamount="15"><img id="img02" class="navidad" src="img/gif-navidad.gif" alt="gif"><span class="gifText">Haz click en mí, si logras alcanzarme mi amor...</span></marquee>
@@ -177,13 +154,16 @@
         <button id="botón3" class="btn btn-block sorpresa3"><strong>2025</strong></button>
       </div>
       <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 mb-4">
-        <button id="botón4" class="btn btn-block sorpresa4"><strong>Próximamente</strong></button>
+        <button id="botón4" class="btn btn-block sorpresa4"><strong>2026</strong></button>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 mb-5">
+        <button id="botón5" class="btn btn-block sorpresa5"><strong>Próximamente</strong></button>
       </div>
     </div>
   </div>
   
-  <div class="wave1" style="height: 150px; overflow: hidden;">
-    <svg viewBox="0 0 500 150" preserveAspectRatio="none" style="height: 100%; width: 100%;">
+  <div class="wave1">
+    <svg viewBox="0 0 500 150" preserveAspectRatio="none">
       <path d="M-3.67,39.97 C151.52,115.97 349.20,-49.98 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: #ffffff;"></path>
     </svg>
   </div>
@@ -215,11 +195,11 @@
 
     <!-- Script para redireccionar al hacer click en la imagen de regalo mi amor -->
 
-  <script>
+  <!-- <script>
     document.getElementById("img1").addEventListener("click", function() {
     window.location.href = "https://youtu.be/y51H__hrWqE?si=ER3zlvbK41U2PdVW";
     });
-  </script>
+  </script> -->
 
   <!-- Script para mostrar la alerta al hacer click en el gif mi súper todo -->
 
@@ -318,6 +298,32 @@
       .then((willContinue) => {
         if (willContinue) {
           window.location.href = '//mr-y-mrs-debail.github.io/Merry_Christmas2025/';
+        }
+      });
+    });
+  </script>
+
+  <script>
+    document.getElementById("botón4").addEventListener("click", function() {
+      Swal.fire({
+        title: "¡Tarán!",
+        html: "🎄Mi Amor hoy tengo para ti un regalo súper 🌟mágico🎁 <br> Promete abrirlo con una sonrisa en tu linda carita Uyyyy✨", 
+        position: "center",
+        background: "black",
+        color: "white",
+        confirmButtonText: 'Continuar',
+        confirmButtonColor: 'purple',
+        imageUrl: 'img/2026.png',
+        imageWidth: '250px',
+        imageAlt: 'mv',
+        allowOutsideClick: false,
+        customClass: {
+          title: 'titulo01'
+        }
+      })
+      .then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = 'https://mr-y-mrs-debail.github.io/Un_Cuento_DeMV/';
         }
       });
     });

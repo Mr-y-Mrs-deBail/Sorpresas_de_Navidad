@@ -1,96 +1,92 @@
-function getNextChristmas() {
-    var nextChristmas = new Date(2026, 11, 25, 0, 0, 0); 
-    
-    return nextChristmas.getTime();
-}
+const FECHA_NAVIDAD_OBJETIVO = Date.UTC(2027, 11, 25, 6, 0, 0);
 
 function activarBotonNavidad() {
-    const boton4 = document.getElementById("botón4");
-    if (!boton4) return;
+    const boton5 = document.getElementById("botón5");
+    if (!boton5) return;
 
-    boton4.querySelector('strong').textContent = 'Sorpresa Disponible!';
-    
-    boton4.classList.remove('sorpresa4');
-    boton4.classList.add('sorpresa3', 'active'); 
-    
-    boton4.style.display = 'block'; 
+    const strong = boton5.querySelector("strong");
+    if (strong) {
+        strong.textContent = "Sorpresa Disponible!";
+    }
 
-    boton4.onclick = function() {
+    boton5.classList.remove("sorpresa5");
+    boton5.classList.add("sorpresa4", "active");
+
+    boton5.onclick = function () {
         Swal.fire({
             title: "¡Tarán!",
-            html: "🎄Mi Amor hoy tengo para ti un regalo súper 🌟mágico🎁 <br> Promete abrirlo con una sonrisa en tu linda carita Uyyyy✨", 
+            html: "🎄Mi Amor hoy tengo para ti un regalo súper 🌟mágico🎁 <br> Promete abrirlo con una sonrisa en tu linda carita Uyyyy✨",
             position: "center",
             background: "black",
             color: "white",
-            confirmButtonText: 'Continuar',
-            confirmButtonColor: 'purple',
-            imageUrl: 'img/2026.png',
-            imageWidth: '250px',
-            imageAlt: 'mv',
+            confirmButtonText: "Continuar",
+            confirmButtonColor: "purple",
+            imageUrl: "img/2026.png",
+            imageWidth: "250px",
+            imageAlt: "mv",
             allowOutsideClick: false,
             customClass: {
-                title: 'titulo01'
+                title: "titulo01"
             }
-        })
-        .then((result) => {
+        }).then((result) => {
             if (result.isConfirmed) {
-                window.location.href = 'https://mr-y-mrs-debail.github.io/Un_Cuento_DeMV/';
+                window.location.href = "https://mr-y-mrs-debail.github.io/Un_Cuento_DeMV/";
             }
         });
     };
 }
 
-var x;
-var lastDays, lastHours, lastMinutes, lastSeconds;
+function ponerContadorEnCero() {
+    const ids = ["days", "hours", "minutes", "seconds"];
+    ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = "0";
+    });
+}
+
+let intervaloContador;
+let lastDays, lastHours, lastMinutes, lastSeconds;
 
 function startCountdown() {
-    var countDownDate = getNextChristmas();
+    function tick() {
+        const distance = FECHA_NAVIDAD_OBJETIVO - Date.now();
 
-    x = setInterval(function() {
-        var nowString = new Date().toLocaleString("en-US", {timeZone: "America/Guatemala"});
-        var now = new Date(nowString).getTime();
-        
-        var distance = countDownDate - now;
-                
-        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                
         if (distance <= 0) {
+            ponerContadorEnCero();
             activarBotonNavidad();
-            
-            document.getElementById("days").innerHTML = "0";
-            document.getElementById("hours").innerHTML = "0";
-            document.getElementById("minutes").innerHTML = "0";
-            document.getElementById("seconds").innerHTML = "0";
-            
-            clearInterval(x);
+            clearInterval(intervaloContador);
             return;
         }
-    
-        if (days !== lastDays) { 
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        if (days !== lastDays) {
             const dEl = document.getElementById("days");
-            if(dEl) dEl.innerHTML = days; 
-            lastDays = days; 
+            if (dEl) dEl.innerHTML = days;
+            lastDays = days;
         }
-        if (hours !== lastHours) { 
+        if (hours !== lastHours) {
             const hEl = document.getElementById("hours");
-            if(hEl) hEl.innerHTML = hours; 
-            lastHours = hours; 
+            if (hEl) hEl.innerHTML = hours;
+            lastHours = hours;
         }
-        if (minutes !== lastMinutes) { 
+        if (minutes !== lastMinutes) {
             const mEl = document.getElementById("minutes");
-            if(mEl) mEl.innerHTML = minutes; 
-            lastMinutes = minutes; 
+            if (mEl) mEl.innerHTML = minutes;
+            lastMinutes = minutes;
         }
-        if (seconds !== lastSeconds) { 
+        if (seconds !== lastSeconds) {
             const sEl = document.getElementById("seconds");
-            if(sEl) sEl.innerHTML = seconds; 
-            lastSeconds = seconds; 
+            if (sEl) sEl.innerHTML = seconds;
+            lastSeconds = seconds;
         }
-        
-    }, 1000);
+    }
+
+    tick();
+    intervaloContador = setInterval(tick, 1000);
 }
 
 startCountdown();
